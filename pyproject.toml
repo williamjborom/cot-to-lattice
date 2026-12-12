@@ -9,6 +9,8 @@ description = "Bidirectional translation between Cursor on Target and Anduril La
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["PyYAML>=6.0"]
+license = "MIT"
+license-files = ["LICENSE"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
