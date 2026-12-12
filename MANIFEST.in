@@ -1,0 +1,15 @@
+# William J Borom
+# "Wild Boar"
+# 11DEC2026
+
+recursive-include src/cot_to_lattice/mappings *.yaml
+
+prune tests
+prune build
+prune dist
+
+global-exclude .env
+global-exclude *.pyc
+global-exclude *.pem
+global-exclude *.key
+global-exclude *.p12

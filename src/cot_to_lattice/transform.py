@@ -17,14 +17,23 @@ import json
 from datetime import datetime, timedelta, timezone
 import xml.etree.ElementTree as ET
 from . import mappings
+import re
 
 ICON_LIFE=5
 
-def timestamp(value):
-    dt = datetime.fromisoformat(value.replace('Z', '+00:00')) if value else datetime.now(timezone.utc)
-    if dt.tzinfo is None:
-        raise ValueError('Timestamp must include a timezone')
-    return dt.astimezone(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00', 'Z')
+def timestamp(value=None):
+
+    if value:
+        # Normalize nanosecond precision to microsecond precision
+        value = re.sub(r'(\.\d{6})\d+', r'\1', value)
+
+        dt = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    else:
+        dt = datetime.now(timezone.utc)
+
+    return dt.astimezone(timezone.utc).isoformat(
+        timespec='milliseconds'
+    ).replace('+00:00', 'Z')
 
 def get_stale_time(time_generated):
     dt = datetime.fromisoformat(

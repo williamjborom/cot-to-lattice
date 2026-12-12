@@ -21,3 +21,22 @@ tests/live/lattice_entity.json
 
 # macOS
 .DS_Store
+
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+
+tests/live/lattice_entity.json
+tests/live/queried_entity.json
+tests/live/queried_entity.xml
+
+*.pem
+*.key
+*.p12

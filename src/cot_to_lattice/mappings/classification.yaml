@@ -2,6 +2,10 @@
 # "Wild Boar"
 # 11DEC2026
 
+# William J Borom
+# "Wild Boar"
+# 11DEC2026
+
 A:
   ontology:
     template: TEMPLATE_TRACK
@@ -15,3 +19,10 @@ G:
     platformType: Ground
   milView:
     environment: ENVIRONMENT_LAND
+
+S:
+  ontology:
+    template: TEMPLATE_TRACK
+    platformType: FISHING VESSEL
+  milView:
+    environment: ENVIRONMENT_SURFACE
