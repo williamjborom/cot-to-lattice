@@ -1,0 +1,23 @@
+# Credentials
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Package metadata
+*.egg-info/
+
+# Build artifacts
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated Lattice payload
+tests/live/lattice_entity.json
+
+# macOS
+.DS_Store
