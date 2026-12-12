@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cot-to-lattice"
 version = "0.1.0"
-description = "Bidirectional transformation between Cursor on Target and Lattice entities."
+description = "Bidirectional translation between Cursor on Target and Anduril Lattice entities"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["PyYAML>=6.0"]
