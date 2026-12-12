@@ -91,6 +91,23 @@ def lattice_to_cot_type(entity):
 
         mapped_ontology = mapping.get("ontology", {})
         mapped_mil_view = mapping.get("milView", {})
+        print(f"\nChecking classification: {classification}")
+
+        print("Template:",
+            repr(mapped_ontology.get("template")),
+            repr(template))
+
+        print("Platform:",
+            repr(mapped_ontology.get("platformType")),
+            repr(platform_type))
+
+        print("Specific type:",
+            repr(mapped_ontology.get("specificType")),
+            repr(specific_type))
+
+        print("Environment:",
+            repr(mapped_mil_view.get("environment")),
+            repr(environment))
 
         if mapped_ontology.get("template") != template:
             continue
