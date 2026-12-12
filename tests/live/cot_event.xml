@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+William J Borom
+"Wild Boar"
+11DEC2026
+-->
+
+<event version="2.0"
+       uid="cot-to-lattice-live-test-001"
+       type="a-n-A"
+       time="2026-12-12T12:00:00.000Z"
+       start="2026-12-12T12:00:00.000Z"
+       stale="2026-12-12T12:05:00.000Z"
+       how="m-g">
+
+    <point lat="33.8121"
+           lon="-117.9190"
+           hae="100"
+           ce="9999999"
+           le="9999999"/>
+
+    <detail>
+        <contact callsign="CoT to Lattice Live Test"/>
+        <remarks>Synthetic library integration test</remarks>
+    </detail>
+
+</event>

@@ -138,7 +138,7 @@ class TestTransformMappings(unittest.TestCase):
 
         self.assertEqual(
             result["milView"]["environment"],
-            "ENVIRONMENT_GROUND"
+            "ENVIRONMENT_LAND"
         )
 
         self.assertTrue(
@@ -168,7 +168,7 @@ class TestTransformMappings(unittest.TestCase):
 
         self.assertEqual(
             result["milView"]["environment"],
-            "ENVIRONMENT_GROUND"
+            "ENVIRONMENT_LAND"
         )
 
         self.assertEqual(

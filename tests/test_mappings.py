@@ -60,7 +60,7 @@ class TestMappings(unittest.TestCase):
 
         self.assertEqual(
             result["milView"]["environment"],
-            "ENVIRONMENT_GROUND"
+            "ENVIRONMENT_LAND"
         )
 
     def test_track_template(self):

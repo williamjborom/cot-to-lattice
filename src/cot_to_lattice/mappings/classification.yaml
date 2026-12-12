@@ -1,0 +1,17 @@
+# William J Borom
+# "Wild Boar"
+# 11DEC2026
+
+A:
+  ontology:
+    template: TEMPLATE_TRACK
+    platformType: Airplane
+  milView:
+    environment: ENVIRONMENT_AIR
+
+G:
+  ontology:
+    template: TEMPLATE_TRACK
+    platformType: Ground
+  milView:
+    environment: ENVIRONMENT_LAND

@@ -1,0 +1,91 @@
+{
+    "aliases": {
+        "name": "FISHING VESSEL (8390)"
+    },
+    "createdTime": "2026-12-12T21:47:09.781412149Z",
+    "entityId": "527417b0-3818-476c-86b4-88f93b7b373c",
+    "expiryTime": "2026-12-12T22:49:39.768577346Z",
+    "health": {
+        "connectionStatus": "CONNECTION_STATUS_ONLINE",
+        "healthStatus": "HEALTH_STATUS_HEALTHY",
+        "updateTime": "2026-12-12T22:49:29.768577346Z"
+    },
+    "indicators": {
+        "simulated": true
+    },
+    "isLive": true,
+    "kinematics": {
+        "kinematicsGeocentric": {
+            "location": {
+                "xMeters": -2946028.98854782,
+                "yMeters": 4981430.149796519,
+                "zMeters": 2671850.7860496645
+            },
+            "measurementTime": "2026-12-12T22:49:29.768577346Z",
+            "velocityEcefMPerS": {
+                "x": 37.928004413960615,
+                "y": 37.580198795187556,
+                "z": -28.05594474052415
+            }
+        },
+        "kinematicsGeodetic": {
+            "attitudeEnu": {
+                "w": -0.26606010387880435,
+                "x": -4.565240095630278e-07,
+                "y": -1.2600447507519884e-07,
+                "z": 0.9639564415074862
+            },
+            "location": {
+                "latitudeDegrees": 24.928067651905575,
+                "longitudeDegrees": 120.60016540443576,
+                "universalAltitudeHae": {}
+            },
+            "measurementTime": "2026-12-12T22:49:29.768577346Z",
+            "velocityEnuMPerS": {
+                "x": -51.77614264250603,
+                "y": -30.938195626994503,
+                "z": -5.712997424564583e-05
+            }
+        }
+    },
+    "location": {
+        "attitudeEnu": {
+            "w": -0.26606010387880435,
+            "x": -4.565240095630278e-07,
+            "y": -1.2600447507519884e-07,
+            "z": 0.9639564415074862
+        },
+        "position": {
+            "altitudeHaeMeters": 0,
+            "latitudeDegrees": 24.928067651905575,
+            "longitudeDegrees": 120.60016540443576
+        },
+        "speedMps": 60.31534544039831,
+        "velocityEnu": {
+            "e": -51.77614264250603,
+            "n": -30.938195626994503,
+            "u": -5.712997424564583e-05
+        }
+    },
+    "milView": {
+        "disposition": "DISPOSITION_SUSPICIOUS",
+        "environment": "ENVIRONMENT_SURFACE"
+    },
+    "ontology": {
+        "platformType": "FISHING VESSEL",
+        "template": "TEMPLATE_TRACK"
+    },
+    "provenance": {
+        "dataType": "ncct",
+        "integrationName": "legacy_integration",
+        "sourceUpdateTime": "2026-12-12T22:49:29.768577346Z"
+    },
+    "tracked": {
+        "numberOfObjects": {
+            "lowerBound": 1,
+            "upperBound": 1
+        },
+        "sensorHits": 1,
+        "trackQualityWrapper": 3
+    }
+}
