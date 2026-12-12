@@ -1,0 +1,20 @@
+{
+    "entityId": "demo-attraction-002",
+    "expiryTime": "2026-12-12T12:05:00.000Z",
+    "isLive": true,
+    "description": {
+        "name": "Demo Observation Point"
+    },
+    "location": {
+        "position": {
+            "latitudeDegrees": 33.8135,
+            "longitudeDegrees": -117.9180
+        }
+    },
+    "provenance": {
+        "integrationName": "Demo Integration",
+        "dataType": "Synthetic",
+        "sourceUpdateTime": "2026-12-12T12:00:00.000Z",
+        "sourceDescription": "Synthetic geographic entity"
+    }
+}
