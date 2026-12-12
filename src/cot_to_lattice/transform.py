@@ -57,7 +57,10 @@ def cot_to_lattice(cot_event_xml):
         'entityId': uid,
         'expiryTime': timestamp(stale_time),
         'isLive': True, #won't show up on lattice entities table without this
-        'description': {'name': name},
+        'aliases': {
+            'name': name
+        },
+        'description': remarks or name,
         'location': {'position': position},
         'provenance': { #won't show up on lattice map without this
             'integrationName': 'CoT XML',
@@ -87,9 +90,9 @@ def lattice_to_cot(lattice_json_entity):
     cot_type = mappings.lattice_to_cot_type(entity)
 
     '''add values to cot message'''
-    event = ET.Element('event', version='2.0', uid=uid, type=cot_type, time=time_generated, start=time_generated, stale=stale_time, how='m-g') #need to have a mapper for types
+    event = ET.Element('event', version='2.0', uid=uid, type=cot_type, time=time_generated, start=time_generated, stale=stale_time, how='m-g')
     ET.SubElement(event, 'point', lat=str(lat), lon=str(lon), hae='9999999', ce='9999999', le='9999999')
     detail = ET.SubElement(event, 'detail')
-    ET.SubElement(detail, 'contact', callsign=str((entity.get('description') or {}).get('name') or uid))
-    ET.SubElement(detail, 'remarks').text = str(provenance.get('sourceDescription') or '')
+    ET.SubElement(detail, 'contact', callsign=str((entity.get('aliases') or {}).get('name') or uid))
+    ET.SubElement(detail, 'remarks').text = str(entity.get('description') or '')
     return ET.tostring(event, encoding='unicode')

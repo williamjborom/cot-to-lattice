@@ -16,5 +16,13 @@
         "dataType": "Synthetic",
         "sourceUpdateTime": "2026-12-12T12:00:00.000Z",
         "sourceDescription": "Synthetic geographic entity"
+    },
+    "ontology": {
+        "template": "TEMPLATE_TRACK",
+        "platformType": "Ground"
+    },
+    "milView": {
+        "environment": "ENVIRONMENT_LAND",
+        "disposition": "DISPOSITION_NEUTRAL"
     }
 }

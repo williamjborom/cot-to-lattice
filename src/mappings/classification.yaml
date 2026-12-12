@@ -14,4 +14,4 @@ G:
     template: TEMPLATE_TRACK
     platformType: Ground
   milView:
-    environment: ENVIRONMENT_GROUND
+    environment: ENVIRONMENT_LAND

@@ -18,7 +18,8 @@ import cot_to_lattice as ctl
 BASE_DIR = Path(__file__).resolve().parent
 
 ENV_FILE = BASE_DIR / ".env"
-COT_FILE = BASE_DIR / "cot_event.xml"
+COT_FILE2 = BASE_DIR / "cot_event.xml"
+COT_FILE = BASE_DIR / "cot_event2.xml"
 JSON_FILE = BASE_DIR / "lattice_entity.json"
 
 
