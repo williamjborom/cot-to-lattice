@@ -1,9 +1,0 @@
-# William J Borom
-# "Wild Boar"
-# 11DEC2026
-
-"f": DISPOSITION_FRIENDLY
-"h": DISPOSITION_HOSTILE
-".": DISPOSITION_UNKNOWN
-"n": DISPOSITION_NEUTRAL 
-"s": DISPOSITION_SUSPICIOUS #this is not a real code for cot xml mil std 2525, but im using it now as its cleaner design wise. TAK will auto fix to the unkown "."

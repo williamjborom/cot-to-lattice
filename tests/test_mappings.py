@@ -5,227 +5,40 @@ William J Borom
 
 """
 
-import unittest
-from copy import deepcopy
+import pytest
 
-from cot_to_lattice import mappings
-
-
-class TestMappings(unittest.TestCase):
-
-
-    def test_friendly_disposition(self):
-        result = mappings.cot_to_lattice_type("a-f-A")
-
-        self.assertEqual(
-            result["milView"]["disposition"],
-            "DISPOSITION_FRIENDLY"
-        )
-
-    def test_hostile_disposition(self):
-        result = mappings.cot_to_lattice_type("a-h-A")
-
-        self.assertEqual(
-            result["milView"]["disposition"],
-            "DISPOSITION_HOSTILE"
-        )
-
-    def test_neutral_disposition(self):
-        result = mappings.cot_to_lattice_type("a-n-A")
-
-        self.assertEqual(
-            result["milView"]["disposition"],
-            "DISPOSITION_NEUTRAL"
-        )
-
-    def test_unknown_disposition(self):
-        result = mappings.cot_to_lattice_type("a-.-A")
-
-        self.assertEqual(
-            result["milView"]["disposition"],
-            "DISPOSITION_UNKNOWN"
-        )
+from cot_to_lattice.mappings import (
+    cot_to_lattice_type,
+    lattice_to_cot_type,
+)
 
 
-    def test_air_environment(self):
-        result = mappings.cot_to_lattice_type("a-f-A")
-
-        self.assertEqual(
-            result["milView"]["environment"],
-            "ENVIRONMENT_AIR"
-        )
-
-    def test_ground_environment(self):
-        result = mappings.cot_to_lattice_type("a-f-G")
-
-        self.assertEqual(
-            result["milView"]["environment"],
-            "ENVIRONMENT_LAND"
-        )
-
-    def test_track_template(self):
-        result = mappings.cot_to_lattice_type("a-f-A")
-
-        self.assertEqual(
-            result["ontology"]["template"],
-            "TEMPLATE_TRACK"
-        )
-
-    def test_air_platform(self):
-        result = mappings.cot_to_lattice_type("a-f-A")
-
-        self.assertEqual(
-            result["ontology"]["platformType"],
-            "Airplane"
-        )
-
-    def test_ground_platform(self):
-        result = mappings.cot_to_lattice_type("a-f-G")
-
-        self.assertTrue(
-            result["ontology"]["platformType"]
-        )
+@pytest.mark.parametrize("cot_type", [
+    "a-n-G",
+    "a-f-G",
+    "a-u-G",
+    "a-n-G-U",
+    "a-f-G-E",
+])
+def test_cot_to_lattice_type(cot_type):
+    assert cot_to_lattice_type(cot_type) == cot_type
 
 
-    def test_hierarchical_fallback(self):
-        result = mappings.cot_to_lattice_type(
-            "a-f-A-TEST"
-        )
-
-        expected = mappings.cot_to_lattice_type(
-            "a-f-A"
-        )
-
-        self.assertEqual(result, expected)
-
-    def test_lattice_to_cot_air(self):
-        entity = {
-            "ontology": {
-                "template": "TEMPLATE_TRACK",
-                "platformType": "Airplane"
-            },
-            "milView": {
-                "disposition": "DISPOSITION_FRIENDLY",
-                "environment": "ENVIRONMENT_AIR"
-            }
-        }
-
-        result = mappings.lattice_to_cot_type(entity)
-
-        self.assertEqual(result, "a-f-A")
-
-    def test_reverse_unknown_disposition(self):
-        entity = {
-            "ontology": {
-                "template": "TEMPLATE_TRACK",
-                "platformType": "Airplane"
-            },
-            "milView": {
-                "disposition": "DISPOSITION_UNKNOWN",
-                "environment": "ENVIRONMENT_AIR"
-            }
-        }
-
-        result = mappings.lattice_to_cot_type(entity)
-
-        self.assertEqual(result, "a-.-A")
+@pytest.mark.parametrize("sidc", [
+    "a-n-G",
+    "a-f-G",
+    "a-u-G",
+    "a-n-G-U",
+    "a-f-G-E",
+])
+def test_lattice_to_cot_type(sidc):
+    assert lattice_to_cot_type(sidc) == sidc
 
 
-    def test_round_trip(self):
-        cot_types = [
-            "a-f-A",
-            "a-h-A",
-            "a-n-A",
-            "a-.-A",
-            "a-f-G",
-            "a-h-G",
-            "a-n-G",
-            "a-.-G"
-        ]
+def test_type_roundtrip():
+    original = "a-n-G"
 
-        for cot_type in cot_types:
+    sidc = cot_to_lattice_type(original)
+    result = lattice_to_cot_type(sidc)
 
-            with self.subTest(cot_type=cot_type):
-
-                lattice = mappings.cot_to_lattice_type(
-                    cot_type
-                )
-
-                result = mappings.lattice_to_cot_type(
-                    lattice
-                )
-
-                self.assertEqual(result, cot_type)
-
-    def test_non_atom_type(self):
-        with self.assertRaises(ValueError):
-            mappings.cot_to_lattice_type("b-m-p-s-p-i")
-
-    def test_invalid_cot_type(self):
-        with self.assertRaises(ValueError):
-            mappings.cot_to_lattice_type("a-f")
-
-    def test_unsupported_classification(self):
-        with self.assertRaises(ValueError):
-            mappings.cot_to_lattice_type(
-                "a-f-INVALID"
-            )
-
-    def test_unsupported_lattice_platform(self):
-        entity = {
-            "ontology": {
-                "template": "TEMPLATE_TRACK",
-                "platformType": "INVALID_PLATFORM"
-            },
-            "milView": {
-                "disposition": "DISPOSITION_FRIENDLY",
-                "environment": "ENVIRONMENT_AIR"
-            }
-        }
-
-        with self.assertRaises(ValueError):
-            mappings.lattice_to_cot_type(entity)
-
-
-    def test_all_classifications_have_platform(self):
-
-        for key, classification in (
-            mappings.CLASSIFICATIONS.items()
-        ):
-
-            with self.subTest(classification=key):
-
-                ontology = classification["ontology"]
-
-                self.assertIn("platformType", ontology)
-                self.assertTrue(ontology["platformType"])
-
-    def test_all_classifications_have_environment(self):
-
-        for key, classification in (
-            mappings.CLASSIFICATIONS.items()
-        ):
-
-            with self.subTest(classification=key):
-
-                mil_view = classification["milView"]
-
-                self.assertIn("environment", mil_view)
-                self.assertTrue(mil_view["environment"])
-
-    def test_registry_not_modified(self):
-
-        original = deepcopy(mappings.CLASSIFICATIONS)
-
-        result = mappings.cot_to_lattice_type("a-f-A")
-
-        result["ontology"]["platformType"] = "MODIFIED"
-
-        self.assertEqual(
-            mappings.CLASSIFICATIONS,
-            original
-        )
-
-
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    assert result == original

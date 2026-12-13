@@ -18,11 +18,11 @@ with open(EXAMPLES_DIR / 'cot_event.xml', 'r') as f:
 entity = ctl.transform.cot_to_lattice(cot_event)
 
 print('\n--- CoT to Lattice ---\n')
-print(json.dumps(json.loads(entity), indent=4))
+print(json.dumps(entity, indent=4))
 
 # Lattice to CoT
-with open(EXAMPLES_DIR / 'lattice_entity.json', 'r') as f:
-    lattice_entity = f.read()
+with open(EXAMPLES_DIR / 'lattice_entity.json', "r") as f:
+    lattice_entity = json.load(f)
 
 event = ctl.transform.lattice_to_cot(lattice_entity)
 

@@ -1,0 +1,30 @@
+<event version="2.0"
+       uid="test-cot-ellipse-001"
+       type="u-d-c-e"
+       time="2026-12-13T19:00:00Z"
+       start="2026-12-13T19:00:00Z"
+       stale="2026-12-13T23:00:00Z"
+       how="m-g">
+
+    <point lat="33.8121"
+           lon="-117.9190"
+           hae="9999999"
+           ce="9999999"
+           le="9999999"/>
+
+    <detail>
+        <contact callsign="CoT Test Ellipse"/>
+        <remarks>Ellipse geometry test</remarks>
+
+        <shape>
+            <ellipse major="250"
+                     minor="100"
+                     angle="45"/>
+        </shape>
+
+        <strokeColor value="-16711936"/>
+        <strokeWeight value="3.0"/>
+        <fillColor value="855703296"/>
+    </detail>
+
+</event>

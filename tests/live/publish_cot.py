@@ -8,7 +8,7 @@ William J Borom
 import json
 import subprocess
 import xml.etree.ElementTree as ET
-
+import argparse
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
@@ -61,10 +61,10 @@ def timestamp(value):
     ).replace("+00:00", "Z")
 
 
-def load_cot():
-    """Load static CoT XML and refresh timestamps."""
+def load_cot(cot_file: Path):
+    """Load CoT XML and refresh timestamps."""
 
-    event = ET.fromstring(COT_FILE.read_text())
+    event = ET.fromstring(cot_file.read_text())
 
     now = datetime.now(timezone.utc)
     stale = now + timedelta(minutes=5)
@@ -77,11 +77,9 @@ def load_cot():
 
 
 def transform_cot(cot_xml):
-    """Transform CoT XML into Lattice JSON."""
+    """Transform CoT XML into a Lattice dictionary."""
 
-    lattice_json = ctl.transform.cot_to_lattice(cot_xml)
-
-    entity = json.loads(lattice_json)
+    entity = ctl.transform.cot_to_lattice(cot_xml)
 
     JSON_FILE.write_text(
         json.dumps(entity, indent=4)
@@ -134,20 +132,47 @@ def publish_entity(config):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "cot_file",
+        nargs="?",
+        default="cot_event2.xml"
+    )
+
+    args = parser.parse_args()
+
+    cot_file = Path(args.cot_file)
+
+    if not cot_file.is_absolute():
+
+        cot_file = Path(__file__).resolve().parent / cot_file
+
+    if not cot_file.is_file():
+
+        raise FileNotFoundError(cot_file)
+
+    print(f"Loading CoT event from: {cot_file}")
 
     config = load_config()
+
     print("Loading CoT event...")
 
-    cot_xml = load_cot()
+    cot_xml = load_cot(cot_file)
+
     print(cot_xml)
 
     print("\nTransforming CoT to Lattice...")
+
     entity = transform_cot(cot_xml)
+
     print(json.dumps(entity, indent=4))
 
     print("\nPublishing entity to Lattice...")
+
     publish_entity(config)
 
 
 if __name__ == "__main__":
+
     main()

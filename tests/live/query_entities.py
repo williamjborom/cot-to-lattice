@@ -8,6 +8,7 @@ William J Borom
 import json
 import subprocess
 import argparse
+
 from pathlib import Path
 from urllib.parse import quote
 
@@ -23,6 +24,7 @@ COT_FILE = BASE_DIR / "queried_entity.xml"
 
 
 def query_entity(config, entity_id):
+    """Query a Lattice entity and return a dictionary."""
 
     endpoint = config["LATTICE_ENDPOINT"]
     environment_token = config["ENVIRONMENT_TOKEN"]
@@ -52,8 +54,10 @@ def query_entity(config, entity_id):
     )
 
     if result.returncode != 0:
+
         print(result.stdout)
         print(result.stderr)
+
         raise RuntimeError("Lattice entity query failed")
 
     return json.loads(result.stdout)
@@ -80,11 +84,12 @@ def main():
     JSON_FILE.write_text(lattice_json)
 
     print("\n--- Native Lattice JSON ---\n")
+
     print(lattice_json)
 
     print("\n--- Transforming Lattice to CoT ---\n")
 
-    cot_event = ctl.transform.lattice_to_cot(lattice_json)
+    cot_event = ctl.transform.lattice_to_cot(entity)
 
     COT_FILE.write_text(cot_event)
 
@@ -92,4 +97,5 @@ def main():
 
 
 if __name__ == "__main__":
+
     main()

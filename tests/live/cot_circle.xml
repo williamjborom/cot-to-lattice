@@ -1,0 +1,30 @@
+<event version="2.0"
+       uid="test-cot-circle-001"
+       type="u-d-c-c"
+       time="2026-12-13T19:00:00Z"
+       start="2026-12-13T19:00:00Z"
+       stale="2026-12-13T23:00:00Z"
+       how="m-g">
+
+    <point lat="33.8095"
+           lon="-117.9190"
+           hae="9999999"
+           ce="9999999"
+           le="9999999"/>
+
+    <detail>
+        <contact callsign="CoT Test Circle"/>
+        <remarks>Circle geometry test</remarks>
+
+        <shape>
+            <ellipse major="150"
+                     minor="150"
+                     angle="0"/>
+        </shape>
+
+        <strokeColor value="-65536"/>
+        <strokeWeight value="3.0"/>
+        <fillColor value="872349696"/>
+    </detail>
+
+</event>
