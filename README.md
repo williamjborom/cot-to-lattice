@@ -5,7 +5,7 @@ A lightweight Python library for bidirectional translation between Cursor on Tar
 Developed by William J Borom ("Wild Boar").
 
 <p align="center">
-  <img src="docs/images/lattice_screenshot.png" width="48%">
+  <img src="docs/images/lattice_screenshot.png" width="80%">
 </p>
 
 ## Installation
@@ -37,7 +37,7 @@ cot_event = ctl.transform.lattice_to_cot(lattice_json_entity)
 This still needs some work, I can't quite get the MILSTD2525 mapping to work correctly from TAK/CoT to Lattice. For now, I have defaulted to plotting all icons as a generic geo.
 
 <p align="center">
-  <img src="docs/images/generic_geo.png" width="48%">
+  <img src="docs/images/generic_geo.png" width="80%">
 </p>
 
 ## Shape Conversion
@@ -45,7 +45,7 @@ This still needs some work, I can't quite get the MILSTD2525 mapping to work cor
 I have tested the shape conversion with reactangle, polygon, circle, and ellipse. The following image shows CoT messages containing a shape being plotted in Lattice. This is just transforming coordinates for now, there's potentially other information that could be carried over like outlines and fills.
 
 <p align="center">
-  <img src="docs/images/lattice_shapes_from_cot.png" width="48%">
+  <img src="docs/images/lattice_shapes_from_cot.png" width="80%">
 </p>
 
 
