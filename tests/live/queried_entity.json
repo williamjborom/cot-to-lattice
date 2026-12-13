@@ -4,11 +4,11 @@
     },
     "createdTime": "2026-12-12T21:47:09.781412149Z",
     "entityId": "527417b0-3818-476c-86b4-88f93b7b373c",
-    "expiryTime": "2026-12-12T23:03:08.168244565Z",
+    "expiryTime": "2026-12-12T23:08:19.968432249Z",
     "health": {
         "connectionStatus": "CONNECTION_STATUS_ONLINE",
         "healthStatus": "HEALTH_STATUS_HEALTHY",
-        "updateTime": "2026-12-12T23:02:58.168244565Z"
+        "updateTime": "2026-12-12T23:08:09.968432249Z"
     },
     "indicators": {
         "simulated": true
@@ -17,54 +17,54 @@
     "kinematics": {
         "kinematicsGeocentric": {
             "location": {
-                "xMeters": -2915282.446882508,
-                "yMeters": 5011663.635603119,
-                "zMeters": 2649092.6255286494
+                "xMeters": -2903377.9623687197,
+                "yMeters": 5023246.26062344,
+                "zMeters": 2640273.4095883593
             },
-            "measurementTime": "2026-12-12T23:02:58.168244565Z",
+            "measurementTime": "2026-12-12T23:08:09.968432249Z",
             "velocityEcefMPerS": {
-                "x": 38.139406997364915,
-                "y": 37.217709462632726,
-                "z": -28.24798711299414
+                "x": 38.22034637245415,
+                "y": 37.07731995910229,
+                "z": -28.321613920512835
             }
         },
         "kinematicsGeodetic": {
             "attitudeEnu": {
-                "w": -0.2675120122155386,
-                "x": -4.554370455363035e-07,
-                "y": -1.264431615271713e-07,
-                "z": 0.9635545253488098
+                "w": -0.26806711659351834,
+                "x": -4.564270493516079e-07,
+                "y": -1.2700130025844457e-07,
+                "z": 0.9634002392572947
             },
             "location": {
-                "latitudeDegrees": 24.70171399781052,
-                "longitudeDegrees": 120.18654430068125,
+                "latitudeDegrees": 24.614106560157598,
+                "longitudeDegrees": 120.02741316299944,
                 "universalAltitudeHae": {}
             },
-            "measurementTime": "2026-12-12T23:02:58.168244565Z",
+            "measurementTime": "2026-12-12T23:08:09.968432249Z",
             "velocityEnuMPerS": {
-                "x": -51.68112858764307,
-                "y": -31.09311801019195,
-                "z": -5.701600051527198e-05
+                "x": -51.64466468806088,
+                "y": -31.15228653722055,
+                "z": -5.714842428480992e-05
             }
         }
     },
     "location": {
         "attitudeEnu": {
-            "w": -0.2675120122155386,
-            "x": -4.554370455363035e-07,
-            "y": -1.264431615271713e-07,
-            "z": 0.9635545253488098
+            "w": -0.26806711659351834,
+            "x": -4.564270493516079e-07,
+            "y": -1.2700130025844457e-07,
+            "z": 0.9634002392572947
         },
         "position": {
             "altitudeHaeMeters": 0,
-            "latitudeDegrees": 24.70171399781052,
-            "longitudeDegrees": 120.18654430068125
+            "latitudeDegrees": 24.614106560157598,
+            "longitudeDegrees": 120.02741316299944
         },
-        "speedMps": 60.31352285923508,
+        "speedMps": 60.312820753489895,
         "velocityEnu": {
-            "e": -51.68112858764307,
-            "n": -31.09311801019195,
-            "u": -5.701600051527198e-05
+            "e": -51.64466468806088,
+            "n": -31.15228653722055,
+            "u": -5.714842428480992e-05
         }
     },
     "milView": {
@@ -78,7 +78,7 @@
     "provenance": {
         "dataType": "ncct",
         "integrationName": "legacy_integration",
-        "sourceUpdateTime": "2026-12-12T23:02:58.168244565Z"
+        "sourceUpdateTime": "2026-12-12T23:08:09.968432249Z"
     },
     "tracked": {
         "numberOfObjects": {
