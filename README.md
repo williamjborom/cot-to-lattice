@@ -32,13 +32,23 @@ import cot_to_lattice as ctl
 cot_event = ctl.transform.lattice_to_cot(lattice_json_entity)
 ```
 
-## Features
+## Icon Conversion
 
-- Bidirectional CoT XML and Lattice JSON transformation.
-- YAML-based classification and disposition mappings.
-- Extensible platform and environment classifications.
-- No TAK Server or Lattice credentials required for transformation.
-- Live Lattice integration examples available in the GitHub repository.
+This still needs some work, I can't quite get the MILSTD2525 mapping to work correctly from TAK/CoT to Lattice. For now, I have defaulted to plotting all icons as a generic geo.
+
+<p align="center">
+  <img src="docs/images/generic_geo.png" width="48%">
+</p>
+
+## Shape Conversion
+
+I have tested the shape conversion with reactangle, polygon, circle, and ellipse. The following image shows CoT messages containing a shape being plotted in Lattice. This is just transforming coordinates for now, there's potentially other information that could be carried over like outlines and fills.
+
+<p align="center">
+  <img src="docs/images/lattice_shapes_from_cot.png" width="48%">
+</p>
+
+
 
 ## Development
 
