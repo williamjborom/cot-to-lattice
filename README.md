@@ -45,7 +45,7 @@ This still needs some work, I can't quite get the MILSTD2525 mapping to work cor
 I have tested the shape conversion with reactangle, polygon, circle, and ellipse. The following image shows CoT messages containing a shape being plotted in Lattice. This is just transforming coordinates for now, there's potentially other information that could be carried over like outlines and fills.
 
 <p align="center">
-  <img src="docs/images/lattice _shapes_from_cot.png" width="48%">
+  <img src="docs/images/lattice_shapes_from_cot.png" width="48%">
 </p>
 
 
