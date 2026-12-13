@@ -121,3 +121,58 @@ def lattice_to_cot_task(task_type: dict) -> str:
     raise NotImplementedError(
         "Lattice task mapping"
     )
+
+# --------------------------------------------------
+# Ontology mapping
+# --------------------------------------------------
+
+
+def cot_to_lattice_ontology(cot_type: str) -> dict:
+
+    if cot_type.startswith("a-"):
+
+        return {
+            "template": "TEMPLATE_TRACK",
+        }
+
+    else:
+
+        raise ValueError(
+            f"Unsupported CoT ontology: {cot_type}"
+        )
+
+# --------------------------------------------------
+# MilView mapping
+# --------------------------------------------------
+
+def cot_to_lattice_milview(cot_type: str) -> dict:
+
+    if cot_type.startswith("a-f-"):
+
+        return {
+            "disposition": "DISPOSITION_FRIENDLY"
+        }
+
+    elif cot_type.startswith("a-h-"):
+
+        return {
+            "disposition": "DISPOSITION_HOSTILE"
+        }
+
+    elif cot_type.startswith("a-n-"):
+
+        return {
+            "disposition": "DISPOSITION_NEUTRAL"
+        }
+
+    elif cot_type.startswith("a-u-"):
+
+        return {
+            "disposition": "DISPOSITION_UNKNOWN"
+        }
+
+    else:
+
+        raise ValueError(
+            f"Unsupported CoT disposition: {cot_type}"
+        )

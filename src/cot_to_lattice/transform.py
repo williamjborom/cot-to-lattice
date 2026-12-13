@@ -6,8 +6,7 @@ William J Borom
 """
 
 import xml.etree.ElementTree as ET
-import argparse
-from pathlib import Path
+
 from datetime import datetime, timedelta, timezone
 
 from .mappings import (
@@ -19,7 +18,10 @@ from .mappings import (
     lattice_to_cot_shape,
     cot_to_lattice_task,
     lattice_to_cot_task,
+    cot_to_lattice_ontology,
+    cot_to_lattice_milview
 )
+
 
 
 # --------------------------------------------------
@@ -91,11 +93,13 @@ def cot_to_lattice(cot: str) -> dict:
 
     if cot_type.startswith("a-"):
 
-        entity["symbology"] = {
-            "milStd2525C": {
-                "sidc": cot_to_lattice_type(cot_type)
-            }
-        }
+        entity["ontology"] = cot_to_lattice_ontology(
+            cot_type
+        )
+
+        entity["milView"] = cot_to_lattice_milview(
+            cot_type
+        )
 
     # Drawing entities
 
