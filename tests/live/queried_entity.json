@@ -2,10 +2,10 @@
     "aliases": {
         "name": "CoT Test Circle"
     },
-    "createdTime": "2026-12-13T19:15:26.134310501Z",
+    "createdTime": "2026-12-13T19:33:10.79914187Z",
     "description": "Circle geometry test",
     "entityId": "test-cot-circle-001",
-    "expiryTime": "2026-12-13T19:20:25.763Z",
+    "expiryTime": "2026-12-13T19:38:10.512Z",
     "geoDetails": {
         "type": "GEO_TYPE_GENERAL"
     },
@@ -47,6 +47,6 @@
         "integrationName": "CoT to Lattice",
         "sourceDescription": "Circle geometry test",
         "sourceId": "user/c9782695-2f27-4207-9316-d8c4e34e3a51",
-        "sourceUpdateTime": "2026-12-13T19:15:25.763Z"
+        "sourceUpdateTime": "2026-12-13T19:33:10.512Z"
     }
 }
