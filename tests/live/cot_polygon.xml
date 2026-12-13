@@ -1,0 +1,30 @@
+<event version="2.0"
+       uid="test-cot-polygon-001"
+       type="u-d-f"
+       time="2026-12-13T19:00:00Z"
+       start="2026-12-13T19:00:00Z"
+       stale="2026-12-13T23:00:00Z"
+       how="m-g">
+
+    <point lat="33.8130"
+           lon="-117.9220"
+           hae="9999999"
+           ce="9999999"
+           le="9999999"/>
+
+    <detail>
+        <contact callsign="CoT Test Polygon"/>
+        <remarks>Irregular polygon geometry test</remarks>
+
+        <link point="33.8140,-117.9230"/>
+        <link point="33.8145,-117.9215"/>
+        <link point="33.8130,-117.9205"/>
+        <link point="33.8115,-117.9215"/>
+        <link point="33.8120,-117.9235"/>
+
+        <strokeColor value="-16776961"/>
+        <strokeWeight value="3.0"/>
+        <fillColor value="855638271"/>
+    </detail>
+
+</event>

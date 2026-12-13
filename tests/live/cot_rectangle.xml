@@ -1,0 +1,30 @@
+<event version="2.0"
+       uid="test-cot-rectangle-001"
+       type="u-d-r"
+       time="2026-12-13T19:00:00Z"
+       start="2026-12-13T19:00:00Z"
+       stale="2026-12-13T23:00:00Z"
+       how="m-g">
+
+    <point lat="33.8125"
+           lon="-117.9165"
+           hae="9999999"
+           ce="9999999"
+           le="9999999"/>
+
+    <detail>
+        <contact callsign="CoT Test Rectangle"/>
+        <remarks>Rectangle to polygon geometry test</remarks>
+
+        <link point="33.8135,-117.9175"/>
+        <link point="33.8135,-117.9155"/>
+        <link point="33.8115,-117.9155"/>
+        <link point="33.8115,-117.9175"/>
+        <link point="33.8135,-117.9175"/>
+
+        <strokeColor value="-256"/>
+        <strokeWeight value="3.0"/>
+        <fillColor value="872414976"/>
+    </detail>
+
+</event>

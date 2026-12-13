@@ -1,91 +1,52 @@
 {
     "aliases": {
-        "name": "FISHING VESSEL (8390)"
+        "name": "CoT Test Circle"
     },
-    "createdTime": "2026-12-12T21:47:09.781412149Z",
-    "entityId": "527417b0-3818-476c-86b4-88f93b7b373c",
-    "expiryTime": "2026-12-12T23:08:19.968432249Z",
-    "health": {
-        "connectionStatus": "CONNECTION_STATUS_ONLINE",
-        "healthStatus": "HEALTH_STATUS_HEALTHY",
-        "updateTime": "2026-12-12T23:08:09.968432249Z"
+    "createdTime": "2026-12-13T19:15:26.134310501Z",
+    "description": "Circle geometry test",
+    "entityId": "test-cot-circle-001",
+    "expiryTime": "2026-12-13T19:20:25.763Z",
+    "geoDetails": {
+        "type": "GEO_TYPE_GENERAL"
     },
-    "indicators": {
-        "simulated": true
+    "geoShape": {
+        "ellipse": {
+            "orientationD": 0,
+            "semiMajorAxisM": 150,
+            "semiMinorAxisM": 150
+        }
     },
+    "indicators": {},
     "isLive": true,
     "kinematics": {
         "kinematicsGeocentric": {
             "location": {
-                "xMeters": -2903377.9623687197,
-                "yMeters": 5023246.26062344,
-                "zMeters": 2640273.4095883593
-            },
-            "measurementTime": "2026-12-12T23:08:09.968432249Z",
-            "velocityEcefMPerS": {
-                "x": 38.22034637245415,
-                "y": 37.07731995910229,
-                "z": -28.321613920512835
+                "xMeters": -2483943.3947471515,
+                "yMeters": -4687593.123914599,
+                "zMeters": 3528909.0681926454
             }
         },
         "kinematicsGeodetic": {
-            "attitudeEnu": {
-                "w": -0.26806711659351834,
-                "x": -4.564270493516079e-07,
-                "y": -1.2700130025844457e-07,
-                "z": 0.9634002392572947
-            },
             "location": {
-                "latitudeDegrees": 24.614106560157598,
-                "longitudeDegrees": 120.02741316299944,
-                "universalAltitudeHae": {}
-            },
-            "measurementTime": "2026-12-12T23:08:09.968432249Z",
-            "velocityEnuMPerS": {
-                "x": -51.64466468806088,
-                "y": -31.15228653722055,
-                "z": -5.714842428480992e-05
+                "latitudeDegrees": 33.8095,
+                "longitudeDegrees": -117.919
             }
         }
     },
     "location": {
-        "attitudeEnu": {
-            "w": -0.26806711659351834,
-            "x": -4.564270493516079e-07,
-            "y": -1.2700130025844457e-07,
-            "z": 0.9634002392572947
-        },
         "position": {
-            "altitudeHaeMeters": 0,
-            "latitudeDegrees": 24.614106560157598,
-            "longitudeDegrees": 120.02741316299944
-        },
-        "speedMps": 60.312820753489895,
-        "velocityEnu": {
-            "e": -51.64466468806088,
-            "n": -31.15228653722055,
-            "u": -5.714842428480992e-05
+            "latitudeDegrees": 33.8095,
+            "longitudeDegrees": -117.919
         }
     },
-    "milView": {
-        "disposition": "DISPOSITION_SUSPICIOUS",
-        "environment": "ENVIRONMENT_SURFACE"
-    },
     "ontology": {
-        "platformType": "FISHING VESSEL",
-        "template": "TEMPLATE_TRACK"
+        "template": "TEMPLATE_GEO"
     },
     "provenance": {
-        "dataType": "ncct",
-        "integrationName": "legacy_integration",
-        "sourceUpdateTime": "2026-12-12T23:08:09.968432249Z"
-    },
-    "tracked": {
-        "numberOfObjects": {
-            "lowerBound": 1,
-            "upperBound": 1
-        },
-        "sensorHits": 1,
-        "trackQualityWrapper": 3
+        "dataType": "CoT",
+        "integrationName": "CoT to Lattice",
+        "sourceDescription": "Circle geometry test",
+        "sourceId": "user/c9782695-2f27-4207-9316-d8c4e34e3a51",
+        "sourceUpdateTime": "2026-12-13T19:15:25.763Z"
     }
 }

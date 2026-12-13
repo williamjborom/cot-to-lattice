@@ -5,132 +5,119 @@ William J Borom
 
 """
 
-from pathlib import Path
-from copy import deepcopy
 
-import yaml
+# --------------------------------------------------
+# Entity type mapping
+# --------------------------------------------------
 
+def cot_to_lattice_type(cot_type: str) -> str:
 
-MAPPINGS_DIR = Path(__file__).resolve().parent / "mappings"
+    if cot_type.startswith("a-"):
+        return cot_type
 
-
-def load_mapping(filename):
-    """Load a YAML mapping file."""
-
-    with open(MAPPINGS_DIR / filename, encoding="utf-8") as file:
-        return yaml.safe_load(file)
+    else:
+        raise ValueError(f"Unsupported CoT type: {cot_type}")
 
 
-DISPOSITIONS = load_mapping("disposition.yaml")
-CLASSIFICATIONS = load_mapping("classification.yaml")
+def lattice_to_cot_type(sidc: str) -> str:
+
+    if not sidc:
+        return "a-u-G"
+
+    elif sidc.startswith("a-"):
+        return sidc
+
+    else:
+        raise ValueError(f"Unsupported SIDC: {sidc}")
 
 
-def cot_to_lattice_type(cot_type):
-    """Convert a CoT atom type into Lattice components."""
+# --------------------------------------------------
+# Relationship mapping
+# --------------------------------------------------
 
-    segments = cot_type.split("-")
+def cot_to_lattice_relation(relation: str) -> dict:
 
-    if len(segments) < 3 or segments[0] != "a":
-        raise ValueError(f"Unsupported CoT type: {cot_type}") #need to change this, dont want to raise error, just dont specify for lattice
+    if relation == "p-p":
+        raise NotImplementedError("p-p relationship mapping")
 
-    affiliation = segments[1]
+    elif relation == "p-c":
+        raise NotImplementedError("p-c relationship mapping")
 
-    disposition = DISPOSITIONS.get(
-        affiliation,
-        DISPOSITIONS["."]
-    )
+    elif relation == "c-p":
+        raise NotImplementedError("c-p relationship mapping")
 
-    classification_segments = segments[2:]
-
-    # Search from the most specific classification
-    # to the least specific classification.
-    while classification_segments:
-
-        classification = "-".join(classification_segments)
-
-        if classification in CLASSIFICATIONS:
-
-            result = deepcopy(CLASSIFICATIONS[classification])
-
-            result.setdefault("milView", {})
-            result["milView"]["disposition"] = disposition
-
-            return result
-
-        classification_segments.pop()
-
-    raise ValueError(
-        f"No platform mapping found for CoT type: {cot_type}"
-    )
+    else:
+        raise ValueError(f"Unsupported CoT relation: {relation}")
 
 
-def lattice_to_cot_type(entity):
-    """Convert Lattice classification components into a CoT type."""
+def lattice_to_cot_relation(relationship_type: dict) -> str:
 
-    ontology = entity.get("ontology", {})
-    mil_view = entity.get("milView", {})
+    if not relationship_type:
+        raise ValueError("Missing Lattice relationship type")
 
-    disposition = mil_view.get("disposition")
-    environment = mil_view.get("environment")
+    else:
+        raise NotImplementedError("Lattice relationship mapping")
 
-    platform_type = ontology.get("platformType")
-    specific_type = ontology.get("specificType")
-    template = ontology.get("template")
 
-    affiliation = next(
-        (
-            key for key, value in DISPOSITIONS.items()
-            if value == disposition
-        ),
-        "."
-    )
+# --------------------------------------------------
+# Shape mapping
+# --------------------------------------------------
 
-    matches = []
+def cot_to_lattice_shape(
+    cot_type: str,
+    major: float = None,
+    minor: float = None
+) -> str:
 
-    for classification, mapping in CLASSIFICATIONS.items():
+    if cot_type in ("u-d-c-c", "u-d-c-e", "u-d-c"):
 
-        mapped_ontology = mapping.get("ontology", {})
-        mapped_mil_view = mapping.get("milView", {})
-        print(f"\nChecking classification: {classification}")
+        return "ellipse"
 
-        print("Template:",
-            repr(mapped_ontology.get("template")),
-            repr(template))
+    elif cot_type == "u-d-r":
 
-        print("Platform:",
-            repr(mapped_ontology.get("platformType")),
-            repr(platform_type))
+        return "polygon"
 
-        print("Specific type:",
-            repr(mapped_ontology.get("specificType")),
-            repr(specific_type))
+    elif cot_type == "u-d-f":
 
-        print("Environment:",
-            repr(mapped_mil_view.get("environment")),
-            repr(environment))
+        return "polygon"
 
-        if mapped_ontology.get("template") != template:
-            continue
+    else:
 
-        if mapped_ontology.get("platformType") != platform_type:
-            continue
-
-        if mapped_ontology.get("specificType") != specific_type:
-            continue
-
-        if mapped_mil_view.get("environment") != environment:
-            continue
-
-        matches.append(classification)
-
-    if len(matches) == 1:
-        return f"a-{affiliation}-{matches[0]}"
-
-    if len(matches) > 1:
         raise ValueError(
-            f"Ambiguous Lattice classification: {matches}"
+            f"Unsupported CoT shape: {cot_type}"
         )
 
-    raise ValueError(
-        f"No CoT mapping found for platform: {platform_type}"
+def lattice_to_cot_shape(shape_type: str) -> str:
+
+    if shape_type == "circle":
+        return "u-d-c-c"
+
+    elif shape_type == "ellipse":
+        return "u-d-c-e"
+
+    elif shape_type == "rectangle":
+        return "u-d-r"
+
+    elif shape_type == "polygon":
+        return "u-d-f"
+
+    else:
+        raise ValueError(f"Unsupported Lattice shape: {shape_type}")
+
+
+# --------------------------------------------------
+# Task mapping
+# --------------------------------------------------
+
+def cot_to_lattice_task(cot_type: str) -> dict:
+
+    raise NotImplementedError(
+        f"CoT task mapping: {cot_type}"
+    )
+
+
+def lattice_to_cot_task(task_type: dict) -> str:
+
+    raise NotImplementedError(
+        "Lattice task mapping"
     )

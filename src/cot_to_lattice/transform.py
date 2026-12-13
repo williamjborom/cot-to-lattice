@@ -1,107 +1,551 @@
-
 """
 William J Borom
 "Wild Boar"
 11DEC2026
 
-This file converts cot xml to lattice entities and vice versa.
-
-How to use?
-
-import cot_to_lattice as ctl
-
-entity = ctl.transform.cot_to_lattice(cot_xml_event)
-event = ctl.transform.lattice_to_cot(lattice_json_entity)
 """
-import json
-from datetime import datetime, timedelta, timezone
+
 import xml.etree.ElementTree as ET
-from . import mappings
-import re
+import argparse
+from pathlib import Path
+from datetime import datetime, timedelta, timezone
 
-ICON_LIFE=5
+from .mappings import (
+    cot_to_lattice_type,
+    lattice_to_cot_type,
+    cot_to_lattice_relation,
+    lattice_to_cot_relation,
+    cot_to_lattice_shape,
+    lattice_to_cot_shape,
+    cot_to_lattice_task,
+    lattice_to_cot_task,
+)
 
-def timestamp(value=None):
 
-    if value:
-        # Normalize nanosecond precision to microsecond precision
-        value = re.sub(r'(\.\d{6})\d+', r'\1', value)
+# --------------------------------------------------
+# CoT to Lattice
+# --------------------------------------------------
 
-        dt = datetime.fromisoformat(value.replace('Z', '+00:00'))
+def cot_to_lattice(cot: str) -> dict:
+
+    event = ET.fromstring(cot)
+
+    cot_type = event.get("type", "")
+    uid = event.get("uid")
+
+    if cot_type.startswith("t-"):
+        return cot_to_lattice_task(cot_type)
+
+
+    point = event.find("point")
+    contact = event.find("detail/contact")
+    remarks = event.find("detail/remarks")
+
+    if point is None:
+        raise ValueError("Missing CoT point")
+
+    if not uid:
+        raise ValueError("Missing CoT UID")
+
+    if contact is not None:
+        callsign = contact.get("callsign", uid)
+
     else:
-        dt = datetime.now(timezone.utc)
+        callsign = uid
 
-    return dt.astimezone(timezone.utc).isoformat(
-        timespec='milliseconds'
-    ).replace('+00:00', 'Z')
+    if remarks is not None:
+        description = remarks.text or ""
 
-def get_stale_time(time_generated):
-    dt = datetime.fromisoformat(
-        time_generated.replace('Z', '+00:00')
-    ) + timedelta(minutes=ICON_LIFE)
-    return timestamp(dt.isoformat())
+    else:
+        description = ""
 
-def cot_to_lattice(cot_event_xml):
-
-    '''start reading the xml'''
-    event = ET.fromstring(cot_event_xml)
-    uid = event.get('uid', '').strip()
-    time_generated = timestamp(event.get('time'))
-    stale_time = event.get('stale') or get_stale_time(time_generated)
-    point = event.find('point')
-    lat = float(point.attrib['lat'])
-    lon = float(point.attrib['lon'])
-    detail = event.find('detail')
-    contact = detail.find('contact') if detail is not None else None
-    remarks = detail.find('remarks') if detail is not None else None
-    name = (contact.get('callsign') if contact is not None else None) or uid #I haven't seen a cot xml without this, but its crucial and if missing then lattice would not be right, I've often seen UID reused for the callsign, the callsign is also what populates the name on the GUI not the UID
-
-    '''build lattice json'''
-    position = {'latitudeDegrees': lat, 'longitudeDegrees': lon}
-    description = f"CoT UID: {uid}; type: {event.get('type', 'unknown')}"
-    if remarks is not None and remarks.text:
-        description += f"; remarks: {remarks.text}"
+    # Common entity fields
 
     entity = {
-        'entityId': uid,
-        'expiryTime': timestamp(stale_time),
-        'isLive': True, #won't show up on lattice entities table without this
-        'aliases': {
-            'name': name
+        "entityId": uid,
+        "isLive": True,
+
+        "aliases": {
+            "name": callsign
         },
-        'description': remarks or name,
-        'location': {'position': position},
-        'provenance': { #won't show up on lattice map without this
-            'integrationName': 'CoT XML',
-            'dataType': 'CoT',
-            'sourceUpdateTime': time_generated,
-            'sourceDescription': description,
+        "description": description,
+        "location": {
+            "position": {
+                "latitudeDegrees": float(point.get("lat")),
+                "longitudeDegrees": float(point.get("lon"))
+            }
         },
+
+        "provenance": {
+            "integrationName": "CoT to Lattice",
+            "dataType": "CoT",
+            "sourceUpdateTime": event.get("time"),
+            "sourceDescription": description
+        }
     }
-    entity.update(
-    mappings.cot_to_lattice_type(event.get("type"))
+
+    if event.get("stale"):
+        entity["expiryTime"] = event.get("stale")
+
+    # Atom entities
+
+    if cot_type.startswith("a-"):
+
+        entity["symbology"] = {
+            "milStd2525C": {
+                "sidc": cot_to_lattice_type(cot_type)
+            }
+        }
+
+    # Drawing entities
+
+    elif cot_type.startswith("u-d-"):
+
+        geo_shape = cot_shape_to_lattice(event)
+
+        entity["geoShape"] = geo_shape
+
+        entity["ontology"] = {
+            "template": "TEMPLATE_GEO"
+        }
+
+        entity["geoDetails"] = {
+            "type": "GEO_TYPE_GENERAL"
+        }
+
+        if "polygon" in geo_shape:
+
+            if "location" in entity:
+
+                del entity["location"]
+
+    # Entity relationships
+
+    relationships = cot_relationships_to_lattice(event)
+
+    if relationships:
+
+        entity["relationships"] = {
+            "relationships": relationships
+        }
+
+    return entity
+
+
+# --------------------------------------------------
+# Lattice to CoT
+# --------------------------------------------------
+
+def lattice_to_cot(entity: dict) -> str:
+
+    uid = entity["entityId"]
+
+    aliases = entity.get("aliases") or {}
+    callsign = aliases.get("name", uid)
+
+    remarks = entity.get("description") or ""
+
+    location = entity.get("location") or {}
+    position = location.get("position") or {}
+
+    provenance = entity.get("provenance") or {}
+
+    symbology = entity.get("symbology") or {}
+    milstd = symbology.get("milStd2525C") or {}
+
+    geo_shape = entity.get("geoShape") or {}
+
+    # Determine geographic position
+
+    if position:
+
+        lat = position["latitudeDegrees"]
+        lon = position["longitudeDegrees"]
+
+    elif "polygon" in geo_shape:
+
+        polygon = geo_shape["polygon"]
+
+        positions = polygon["rings"][0]["positions"]
+
+        vertices = [
+            vertex["position"]
+            for vertex in positions
+        ]
+
+        if len(vertices) > 1 and vertices[0] == vertices[-1]:
+
+            vertices = vertices[:-1]
+
+        if len(vertices) < 3:
+
+            raise ValueError(
+                "Polygon requires at least three vertices"
+            )
+
+        lat = sum(
+            vertex["latitudeDegrees"]
+            for vertex in vertices
+        ) / len(vertices)
+
+        lon = sum(
+            vertex["longitudeDegrees"]
+            for vertex in vertices
+        ) / len(vertices)
+
+    else:
+
+        raise ValueError("Missing Lattice position")
+
+    # Determine timestamps
+
+    now = datetime.now(timezone.utc)
+
+    timestamp = provenance.get(
+        "sourceUpdateTime"
+    ) or now.isoformat(
+        timespec="milliseconds"
+    ).replace("+00:00", "Z")
+
+    stale = entity.get(
+        "expiryTime"
+    ) or (now + timedelta(minutes=5)).isoformat(
+        timespec="milliseconds"
+    ).replace("+00:00", "Z")
+
+    # Determine event type
+
+    if geo_shape:
+
+        if "circle" in geo_shape:
+
+            cot_type = lattice_to_cot_shape("circle")
+
+        elif "ellipse" in geo_shape:
+
+            cot_type = lattice_to_cot_shape("ellipse")
+
+        elif "rectangle" in geo_shape:
+
+            cot_type = lattice_to_cot_shape("rectangle")
+
+        elif "polygon" in geo_shape:
+
+            cot_type = lattice_to_cot_shape("polygon")
+
+        else:
+
+            raise ValueError("Unsupported geographic shape")
+
+    else:
+
+        cot_type = lattice_to_cot_type(
+            milstd.get("sidc", "")
+        )
+
+    # Common CoT fields
+
+    event = ET.Element(
+        "event",
+        {
+            "version": "2.0",
+            "uid": uid,
+            "type": cot_type,
+            "time": timestamp,
+            "start": timestamp,
+            "stale": stale,
+            "how": "m-g"
+        }
     )
-    return json.dumps(entity)
 
-def lattice_to_cot(lattice_json_entity):
+    ET.SubElement(
+        event,
+        "point",
+        {
+            "lat": str(lat),
+            "lon": str(lon),
+            "hae": "9999999",
+            "ce": "9999999",
+            "le": "9999999"
+        }
+    )
 
-    '''load the json'''
-    entity = json.loads(lattice_json_entity)
+    detail = ET.SubElement(event, "detail")
 
-    '''extract values'''
-    uid = entity['entityId'] #entityID is the unique identifier in Lattice like UID in TAK
-    position = entity['location']['position']
-    lat = float(position['latitudeDegrees'])
-    lon = float(position['longitudeDegrees'])
-    provenance = entity.get('provenance') or {} #I don't know enough about lattice to confirm this value is always present
-    time_generated = timestamp(provenance.get('sourceUpdateTime')) #last known time updated
-    stale_time = timestamp(entity.get('expiryTime') or get_stale_time(time_generated)) #tak has to have a stale time in the cot message, not sure if this is always present in lattice
-    cot_type = mappings.lattice_to_cot_type(entity)
+    ET.SubElement(
+        detail,
+        "contact",
+        {
+            "callsign": callsign
+        }
+    )
 
-    '''add values to cot message'''
-    event = ET.Element('event', version='2.0', uid=uid, type=cot_type, time=time_generated, start=time_generated, stale=stale_time, how='m-g')
-    ET.SubElement(event, 'point', lat=str(lat), lon=str(lon), hae='9999999', ce='9999999', le='9999999')
-    detail = ET.SubElement(event, 'detail')
-    ET.SubElement(detail, 'contact', callsign=str((entity.get('aliases') or {}).get('name') or uid))
-    ET.SubElement(detail, 'remarks').text = str(entity.get('description') or '')
-    return ET.tostring(event, encoding='unicode')
+    ET.SubElement(
+        detail,
+        "remarks"
+    ).text = remarks
+
+    # Geographic shapes
+
+    if geo_shape:
+
+        lattice_shape_to_cot(
+            geo_shape,
+            detail
+        )
+
+    # Entity relationships
+
+    relationships = entity.get("relationships") or {}
+
+    if relationships:
+
+        lattice_relationships_to_cot(
+            relationships.get("relationships", []),
+            detail
+        )
+
+    return ET.tostring(event, encoding="unicode")
+
+
+# --------------------------------------------------
+# CoT relationships to Lattice
+# --------------------------------------------------
+
+def cot_relationships_to_lattice(event) -> list:
+
+    relationships = []
+
+    for link in event.findall("detail/link"):
+
+        related_uid = link.get("uid")
+        relation = link.get("relation")
+
+        if related_uid and relation:
+
+            relationship = {
+                "relatedEntityId": related_uid,
+
+                "relationshipId": (
+                    f"{event.get('uid')}:"
+                    f"{related_uid}:"
+                    f"{relation}"
+                ),
+
+                "relationshipType":
+                    cot_to_lattice_relation(relation)
+            }
+
+            relationships.append(relationship)
+
+    return relationships
+
+
+# --------------------------------------------------
+# Lattice relationships to CoT
+# --------------------------------------------------
+
+def lattice_relationships_to_cot(
+    relationships: list,
+    detail
+):
+
+    for relationship in relationships:
+
+        related_uid = relationship.get("relatedEntityId")
+
+        relationship_type = relationship.get(
+            "relationshipType"
+        )
+
+        if related_uid and relationship_type:
+
+            ET.SubElement(
+                detail,
+                "link",
+                {
+                    "uid": related_uid,
+
+                    "relation": lattice_to_cot_relation(
+                        relationship_type
+                    )
+                }
+            )
+
+
+# --------------------------------------------------
+# CoT shapes to Lattice
+# --------------------------------------------------
+
+def cot_shape_to_lattice(event: ET.Element) -> dict:
+
+    cot_type = event.get("type")
+
+    # Circles and ellipses
+
+    if cot_type in ("u-d-c-c", "u-d-c-e", "u-d-c"):
+
+        ellipse = event.find("detail/shape/ellipse")
+
+        if ellipse is None:
+
+            raise ValueError("Missing CoT ellipse geometry")
+
+        major = float(ellipse.get("major"))
+        minor = float(ellipse.get("minor"))
+        angle = float(ellipse.get("angle", 0))
+
+        return {
+            "ellipse": {
+                "semiMajorAxisM": major,
+                "semiMinorAxisM": minor,
+                "orientationD": angle % 180
+            }
+        }
+
+    # Rectangles and polygons
+
+    elif cot_type in ("u-d-r", "u-d-f"):
+
+        positions = []
+
+        for link in event.findall("detail/link"):
+
+            point = link.get("point")
+
+            if point is not None:
+
+                coordinates = point.split(",")
+
+                lat = float(coordinates[0])
+                lon = float(coordinates[1])
+
+                positions.append({
+                    "heightM": 0,
+                    "position": {
+                        "latitudeDegrees": lat,
+                        "longitudeDegrees": lon,
+                        "altitudeAglMeters": 0
+                    }
+                })
+
+        if positions and positions[0] == positions[-1]:
+
+            positions = positions[:-1]
+
+        if len(positions) < 3:
+
+            raise ValueError(
+                "Polygon requires at least three vertices"
+            )
+
+        # Close the polygon
+
+        positions.append(positions[0])
+
+        return {
+            "polygon": {
+                "rings": [
+                    {
+                        "positions": positions
+                    }
+                ]
+            }
+        }
+
+    else:
+
+        raise ValueError(
+            f"Unsupported CoT geometry: {cot_type}"
+        )
+
+# --------------------------------------------------
+# Lattice shapes to CoT
+# --------------------------------------------------
+
+def lattice_shape_to_cot(
+    geo_shape: dict,
+    detail
+):
+
+    # Circle
+
+    if "circle" in geo_shape:
+
+        circle = geo_shape["circle"]
+
+        radius = circle["radiusMeters"]
+
+        shape = ET.SubElement(detail, "shape")
+
+        ET.SubElement(
+            shape,
+            "ellipse",
+            {
+                "major": str(radius),
+                "minor": str(radius),
+                "angle": "0"
+            }
+        )
+
+    # Ellipse
+
+    elif "ellipse" in geo_shape:
+
+        ellipse = geo_shape["ellipse"]
+
+        shape = ET.SubElement(detail, "shape")
+
+        ET.SubElement(
+            shape,
+            "ellipse",
+            {
+                "major": str(ellipse["semiMajorAxisM"]),
+                "minor": str(ellipse["semiMinorAxisM"]),
+                "angle": str(ellipse.get("orientationD", 0))
+            }
+        )
+
+    # Polygon
+
+    elif "polygon" in geo_shape:
+
+        polygon = geo_shape["polygon"]
+
+        for vertex in polygon["rings"][0]["positions"]:
+
+            position = vertex["position"]
+
+            lat = position["latitudeDegrees"]
+            lon = position["longitudeDegrees"]
+
+            ET.SubElement(
+                detail,
+                "link",
+                {
+                    "point": f"{lat},{lon}"
+                }
+            )
+
+    # Rectangle
+
+    elif "rectangle" in geo_shape:
+
+        rectangle = geo_shape["rectangle"]
+
+        for vertex in rectangle["vertices"]:
+
+            latitude = vertex["latitudeDegrees"]
+            longitude = vertex["longitudeDegrees"]
+
+            ET.SubElement(
+                detail,
+                "link",
+                {
+                    "point": f"{latitude},{longitude}"
+                }
+            )
+
+    else:
+
+        raise ValueError("Unsupported Lattice geometry")
