@@ -4,6 +4,10 @@ A lightweight Python library for bidirectional translation between Cursor on Tar
 
 Developed by William J Borom ("Wild Boar").
 
+<p align="center">
+  <img src="docs/images/lattice.png" width="48%">
+</p>
+
 ## Installation
 
 ```bash
